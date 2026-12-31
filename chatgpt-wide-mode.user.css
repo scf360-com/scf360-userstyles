@@ -1,0 +1,44 @@
+/* ==UserStyle==
+@name         SCF360 – ChatGPT Wide Mode
+@namespace    https://github.com/scf360-com/scf360-userstyles
+@version      3.0.0
+@description  Szeroki widok rozmowy i tabel w ChatGPT na ekranach od 1200 px.
+@author       SCF360
+@homepageURL  https://github.com/scf360-com/scf360-userstyles
+@updateURL    https://raw.githubusercontent.com/scf360-com/scf360-userstyles/main/chatgpt-wide-mode.user.css
+@preprocessor default
+==/UserStyle== */
+
+@-moz-document domain("chatgpt.com") {
+/* SCF360 - ChatGPT Wide Mode v3 */
+
+@media screen and (min-width: 1200px) {
+
+    /* Conversation width */
+    :root,
+    [class*="thread-content-max-width"] {
+        --thread-content-max-width: 100vw !important;
+    }
+
+    /* Horizontal margins */
+    :root,
+    [class*="thread-content-margin"] {
+        --thread-content-margin: 32px !important;
+        --thread-content-margin-xs: 32px !important;
+        --thread-content-margin-sm: 32px !important;
+        --thread-content-margin-lg: 32px !important;
+    }
+
+    /* Table overflow protection */
+    [data-message-author-role="assistant"]
+    [class*="tableContainer"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-inline: 0 !important;
+        box-sizing: border-box !important;
+        overflow-x: auto !important;
+    }
+
+}
+}
